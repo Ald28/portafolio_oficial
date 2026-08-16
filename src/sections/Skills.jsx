@@ -2,91 +2,21 @@ import React from "react";
 import { Code2, Database, Server, Wrench } from "lucide-react";
 import { skillsData } from "../data/skills";
 
-const Skills = () => {
-  return (
-    <section className="min-h-[50vh] bg-[#1f2633] text-white px-6 md:px-24 py-20" id="skills">
-      <h1 className="text-4xl md:text-5xl font-bold text-center mb-16">
-        Habilidades{" "}
-        <span className="bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text">
-          Técnicas
-        </span>
-      </h1>
+const groups = [
+  { key: "frontend", title: "Frontend", icon: Code2 },
+  { key: "backend", title: "Backend", icon: Server },
+  { key: "database", title: "Bases de datos", icon: Database },
+  { key: "tools", title: "Herramientas", icon: Wrench },
+];
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div className="bg-[#232b3a] p-8 rounded-xl border border-white/10">
-          <div className="p-3 bg-[#2d3650] w-fit rounded-lg mb-6">
-            <Code2 className="text-blue-300" size={28} />
-          </div>
-          <h2 className="text-xl font-semibold mb-4">Frontend</h2>
-
-          <div className="flex flex-wrap gap-3">
-            {skillsData.frontend.map((skill) => (
-              <span
-                key={skill}
-                className="bg-[#2d3650] px-3 py-1 rounded-full text-sm"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-[#232b3a] p-8 rounded-xl border border-white/10">
-          <div className="p-3 bg-[#2d3650] w-fit rounded-lg mb-6">
-            <Server className="text-blue-300" size={28} />
-          </div>
-          <h2 className="text-xl font-semibold mb-4">Backend</h2>
-
-          <div className="flex flex-wrap gap-3">
-            {skillsData.backend.map((skill) => (
-              <span
-                key={skill}
-                className="bg-[#2d3650] px-3 py-1 rounded-full text-sm"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-[#232b3a] p-8 rounded-xl border border-white/10">
-          <div className="p-3 bg-[#2d3650] w-fit rounded-lg mb-6">
-            <Database className="text-blue-300" size={28} />
-          </div>
-          <h2 className="text-xl font-semibold mb-4">Base de Datos</h2>
-
-          <div className="flex flex-wrap gap-3">
-            {skillsData.database.map((skill) => (
-              <span
-                key={skill}
-                className="bg-[#2d3650] px-3 py-1 rounded-full text-sm"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-[#232b3a] p-8 rounded-xl border border-white/10">
-          <div className="p-3 bg-[#2d3650] w-fit rounded-lg mb-6">
-            <Wrench className="text-blue-300" size={28} />
-          </div>
-          <h2 className="text-xl font-semibold mb-4">Herramientas</h2>
-
-          <div className="flex flex-wrap gap-3">
-            {skillsData.tools.map((skill) => (
-              <span
-                key={skill}
-                className="bg-[#2d3650] px-3 py-1 rounded-full text-sm"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
+const Skills = () => (
+  <section id="skills" className="bg-white px-6 py-24 lg:px-10">
+    <div className="mx-auto max-w-7xl">
+      <div className="max-w-2xl"><p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-700">Capacidades técnicas</p><h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Herramientas para construir de principio a fin.</h2><p className="mt-5 text-lg leading-8 text-slate-600">Un stack versátil para transformar una necesidad en una solución desplegada, mantenible y lista para crecer.</p></div>
+      <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+        {groups.map(({ key, title, icon }) => <article key={key} className="bg-white p-7">{React.createElement(icon, { size: 24, className: "text-blue-700", strokeWidth: 1.8 })}<h3 className="mt-5 text-lg font-bold text-slate-900">{title}</h3><div className="mt-5 flex flex-wrap gap-2">{skillsData[key].map((skill) => <span key={skill} className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600">{skill}</span>)}</div></article>)}
       </div>
-    </section>
-  );
-};
-
+    </div>
+  </section>
+);
 export default Skills;

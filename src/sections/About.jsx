@@ -1,91 +1,14 @@
 import React from "react";
-import { Code2, Users, Lightbulb } from "lucide-react";
-
-const About = () => {
-  return (
-    <section
-      id="about"
-      className="min-h-[70vh] bg-[#2d3749] text-white px-6 md:px-24 py-20"
-    >
-      <h1 className="text-4xl md:text-5xl font-bold text-center mb-16">
-        Sobre <span className="text-purple-400">mí</span>
-      </h1>
-
-      <div className="grid md:grid-cols-2 gap-12">
-        <div className="space-y-6 text-lg leading-relaxed">
-          <p>
-            Soy egresado de Diseño y Desarrollo de Software en TECSUP y
-            estudiante de Ingeniería de Sistemas en la UPC. Me apasiona el
-            desarrollo de software y la creación de soluciones tecnológicas
-            orientadas a resolver problemas reales dentro de las empresas.
-          </p>
-
-          <p>
-            Tengo experiencia en desarrollo web utilizando PHP, JavaScript,
-            Python, Laravel, Node.js y React, participando en la creación,
-            mantenimiento y mejora de aplicaciones web, APIs y herramientas de
-            automatización.
-          </p>
-
-          <p>
-            Además, cuento con experiencia en soporte TI, administración de
-            servidores y gestión de infraestructura tecnológica, lo que me
-            permite comprender tanto el desarrollo de software como el entorno
-            donde las aplicaciones son desplegadas y utilizadas.
-          </p>
-
-          <p>
-            Me caracterizo por mi compromiso, capacidad de adaptación y
-            aprendizaje continuo, buscando siempre adquirir nuevos conocimientos
-            y aportar valor en cada proyecto en el que participo.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-6">
-          <div className="bg-[#232b3a] p-6 rounded-xl border border-white/10 flex items-start gap-4">
-            <div className="p-3 bg-[#2d3650] rounded-lg">
-              <Code2 className="text-blue-300" size={24} />
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold">
-                Desarrollo de Software
-              </h3>
-              <p className="text-gray-300">
-                Experiencia en aplicaciones web, APIs REST, bases de datos y
-                automatización de procesos.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-[#232b3a] p-6 rounded-xl border border-white/10 flex items-start gap-4">
-            <div className="p-3 bg-[#2d3650] rounded-lg">
-              <Users className="text-blue-300" size={24} />
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold">Trabajo en Equipo</h3>
-              <p className="text-gray-300">
-                Colaboración efectiva con equipos multidisciplinarios utilizando
-                metodologías ágiles como Scrum.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-[#232b3a] p-6 rounded-xl border border-white/10 flex items-start gap-4">
-            <div className="p-3 bg-[#2d3650] rounded-lg">
-              <Lightbulb className="text-blue-300" size={24} />
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold">Aprendizaje Continuo</h3>
-              <p className="text-gray-300">
-                Siempre en búsqueda de nuevas tecnologías, herramientas y buenas
-                prácticas para seguir creciendo profesionalmente.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
+import { Code2, ServerCog, Workflow } from "lucide-react";
+const strengths = [
+  { icon: Code2, title: "Desarrollo de producto", text: "Aplicaciones web y APIs pensadas para resolver necesidades reales del negocio." },
+  { icon: Workflow, title: "Automatización", text: "Procesos más eficientes mediante integraciones y herramientas a medida." },
+  { icon: ServerCog, title: "Visión integral", text: "Experiencia en desarrollo, soporte TI, servidores y despliegues en producción." },
+];
+const About = () => (
+  <section id="about" className="bg-slate-50 px-6 py-24 lg:px-10"><div className="mx-auto max-w-7xl">
+    <div className="grid gap-14 lg:grid-cols-[.75fr_1.25fr]"><div><p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-700">Perfil profesional</p><h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Tecnología con criterio de negocio.</h2></div><div className="max-w-3xl text-lg leading-8 text-slate-600"><p>Soy egresado de Diseño y Desarrollo de Software en TECSUP y estudiante de Ingeniería de Sistemas en la UPC. Desarrollo soluciones digitales que simplifican operaciones, conectan información y ayudan a los equipos a trabajar mejor.</p><p className="mt-5">Mi experiencia combina desarrollo full stack, automatización y soporte de infraestructura. Esa perspectiva me permite construir soluciones técnicamente sólidas y alineadas con el entorno donde realmente serán utilizadas.</p></div></div>
+    <div className="mt-16 grid border-y border-slate-200 md:grid-cols-3">{strengths.map(({ icon, title, text }, index) => <article key={title} className={`py-8 md:px-8 ${index > 0 ? "border-t border-slate-200 md:border-l md:border-t-0" : ""}`}>{React.createElement(icon, { size: 24, className: "mb-5 text-blue-700", strokeWidth: 1.8 })}<h3 className="text-lg font-bold text-slate-900">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div>
+  </div></section>
+);
 export default About;

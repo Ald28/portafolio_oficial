@@ -1,15 +1,7 @@
 import React from "react";
 
-const ContactItem = ({ icon: Icon, title, content }) => {
-  return (
-    <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center gap-4">
-      <Icon className="text-cyan-400" size={28} />
-      <div>
-        <p className="text-sm text-gray-400">{title}</p>
-        <p className="text-lg font-medium">{content}</p>
-      </div>
-    </div>
-  );
+const ContactItem = ({ icon, title, content, href }) => {
+  const body = <>{React.createElement(icon, { className: "text-blue-400", size: 20 })}<span><span className="block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{title}</span><span className="mt-1 block text-sm font-medium text-slate-200">{content}</span></span></>;
+  return href ? <a href={href} className="flex items-center gap-4 transition hover:translate-x-1">{body}</a> : <div className="flex items-center gap-4">{body}</div>;
 };
-
 export default ContactItem;

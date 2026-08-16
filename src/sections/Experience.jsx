@@ -1,58 +1,11 @@
-import React from "react";
-import { Briefcase } from "lucide-react";
+import { BriefcaseBusiness } from "lucide-react";
 import { experience } from "../data/experience";
 
-const Experience = () => {
-    return (
-        <section className="w-full flex flex-col items-center py-20 bg-[#1f2633] text-white" id="experiencia">
-
-            <h2 className="text-4xl font-bold mb-16 text-center">
-                <span className="text-indigo-400">Experiencia</span> Profesional
-            </h2>
-
-            <div className="relative w-full max-w-5xl">
-
-                <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-[2px] bg-slate-700"></div>
-
-                <div className="flex flex-col gap-20">
-                    {experience.map((exp, index) => (
-                        <div
-                            key={index}
-                            className={`relative flex 
-                                ${index % 2 === 0 ? "md:justify-start" : "md:justify-end"}
-                                justify-center
-                            `}
-                        >
-
-                            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 top-6 w-3 h-3 rounded-full bg-indigo-400"></div>
-
-                            <div className="
-                                bg-[#1e293b] p-8 rounded-xl shadow-xl border border-slate-700
-                                w-[90%] md:w-[45%]
-                            ">
-                                <div className="flex items-center gap-3 mb-3">
-                                    <Briefcase className="text-indigo-400 w-5 h-5" />
-                                    <h3 className="text-xl font-semibold">{exp.title}</h3>
-                                </div>
-
-                                <p className="text-indigo-300 font-medium">{exp.company}</p>
-                                <p className="text-sm text-slate-400 mb-4">{exp.date}</p>
-
-                                <ul className="space-y-2 text-sm text-slate-300">
-                                    {exp.items.map((item, i) => (
-                                        <li key={i} className="flex gap-2">
-                                            <span className="text-indigo-400">•</span>
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-};
-
+const Experience = () => (
+  <section id="experiencia" className="bg-slate-50 px-6 py-24 lg:px-10"><div className="mx-auto max-w-7xl">
+    <div className="grid gap-14 lg:grid-cols-[.65fr_1.35fr]"><div className="lg:sticky lg:top-28 lg:self-start"><p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-700">Trayectoria</p><h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">Experiencia profesional.</h2><p className="mt-5 max-w-md text-lg leading-8 text-slate-600">Experiencia práctica construyendo, manteniendo y desplegando soluciones en entornos reales.</p></div>
+      <div className="border-t border-slate-300">{experience.map((item) => <article key={`${item.company}-${item.date}`} className="grid gap-5 border-b border-slate-300 py-9 sm:grid-cols-[180px_1fr]"><div><p className="text-sm font-bold text-blue-700">{item.date}</p><p className="mt-2 text-sm leading-5 text-slate-500">{item.company}</p></div><div><div className="flex items-center gap-3"><BriefcaseBusiness size={20} className="text-slate-400" /><h3 className="text-xl font-bold text-slate-900">{item.title}</h3></div><ul className="mt-5 space-y-3">{item.items.map((point) => <li key={point} className="flex gap-3 text-sm leading-6 text-slate-600"><span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-blue-700" />{point}</li>)}</ul></div></article>)}</div>
+    </div>
+  </div></section>
+);
 export default Experience;

@@ -1,100 +1,31 @@
-import React from "react";
-import { ArrowRight, Mail, Github, Linkedin, Mouse } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { socialLinks } from "../data/socialLinks";
 import miFoto from "../assets/images/aldo_img.jpg";
 import miCV from "../assets/pdf/SANCHEZ PICHIHUA ALDO.pdf";
 
-const Hero = () => {
-    return (
-        <section
-            id="home"
-            className="relative min-h-screen flex flex-col items-center justify-center text-center text-white px-6
-                 bg-[url('/src/assets/images/bg-hero.jpg')] bg-cover bg-center"
-        >
+const icons = { github: Github, linkedin: Linkedin, email: Mail };
 
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
-
-            <div className="relative z-10 max-w-3xl mx-auto">
-
-                <img
-                    src={miFoto}
-                    alt="Perfil"
-                    className="w-28 h-28 mx-auto rounded-full border-4 border-white/20 shadow-xl mb-6 mt-10 object-cover"
-                />
-
-                <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
-                    Desarrollador Web{" "}
-                    <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                        Full Stack
-                    </span>
-                </h1>
-
-                <h2 className="text-xl text-gray-300 mt-4">Laravel & React</h2>
-
-                <p className="text-gray-400 mt-4 max-w-xl mx-auto">
-                    Construyo aplicaciones web modernas, escalables y fáciles de usar.
-                </p>
-
-                <div className="mt-8 flex flex-wrap justify-center gap-4">
-                    
-                    <a
-                        href="#projects"
-                        className="px-6 py-3 rounded-lg bg-gradient-to-r from-purple-500 to-blue-500 
-                           text-white font-semibold shadow-lg flex items-center gap-2 hover:opacity-90"
-                    >
-                        Ver Proyectos
-                        <ArrowRight size={18} />
-                    </a>
-
-                    <a
-                        href="#contact"
-                        className="px-6 py-3 rounded-lg border border-white/30 
-                            text-white font-semibold hover:bg-white/10 transition"
-                    >
-                        Contactar
-                    </a>
-
-                    {/* Nuevo botón DESCARGAR CV */}
-                    <a
-                        href={miCV}
-                        download="Aldo_Sanchez_CV.pdf"
-                        className="px-6 py-3 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 
-                                   text-white font-semibold shadow-lg flex items-center gap-2 hover:opacity-90"
-                    >
-                        Descargar CV
-                    </a>
-
-                </div>
-
-                <div className="flex items-center justify-center gap-6 mt-10 text-gray-300">
-                    {socialLinks.map((item) => {
-                        const Icon =
-                            item.name === "github"
-                                ? Github
-                                : item.name === "linkedin"
-                                    ? Linkedin
-                                    : Mail;
-
-                        return (
-                            <a
-                                key={item.name}
-                                href={item.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-white transition"
-                            >
-                                <Icon size={26} />
-                            </a>
-                        );
-                    })}
-                </div>
-
-                <div className="mt-12 flex justify-center">
-                    <Mouse size={32} className="animate-bounce text-gray-400" />
-                </div>
-            </div>
-        </section>
-    );
-};
-
+const Hero = () => (
+  <section id="home" className="relative overflow-hidden bg-white pt-28">
+    <div className="absolute inset-y-0 right-0 hidden w-[34%] bg-slate-50 lg:block" />
+    <div className="relative mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-14 px-6 py-16 lg:grid-cols-[1.2fr_.8fr] lg:px-10">
+      <div>
+        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-600"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Disponible para nuevas oportunidades</div>
+        <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-blue-700">Desarrollador Full Stack · Lima, Perú</p>
+        <h1 className="max-w-4xl text-5xl font-bold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-6xl lg:text-7xl">Desarrollo software que convierte procesos en soluciones.</h1>
+        <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600">Especializado en Laravel y React. Diseño aplicaciones web, APIs y automatizaciones confiables, con foco en el negocio, la experiencia de usuario y el mantenimiento a largo plazo.</p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <a href="#projects" className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">Ver proyectos <ArrowRight size={17} /></a>
+          <a href={miCV} download="Aldo_Sanchez_CV.pdf" className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-500"><Download size={17} /> Descargar CV</a>
+        </div>
+        <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-slate-200 pt-6"><div className="flex items-center gap-2 text-sm text-slate-500"><MapPin size={16} /> Lima, Perú</div><div className="flex items-center gap-4">{socialLinks.map((item) => { const Icon = icons[item.name]; return <a key={item.name} href={item.url} target="_blank" rel="noreferrer" aria-label={item.name} className="text-slate-500 transition hover:text-blue-700"><Icon size={19} /></a>; })}</div></div>
+      </div>
+      <div className="relative mx-auto w-full max-w-md">
+        <div className="absolute -left-5 -top-5 h-full w-full rounded-xl border border-slate-200" />
+        <img src={miFoto} alt="Aldo Sánchez, desarrollador full stack" className="relative aspect-[4/5] w-full rounded-xl object-cover object-top grayscale-[15%] shadow-2xl shadow-slate-900/15" />
+        <div className="absolute -bottom-6 -left-6 right-6 rounded-lg border border-slate-200 bg-white p-5 shadow-xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Stack principal</p><p className="mt-1 font-semibold text-slate-900">Laravel · React · PHP · JavaScript</p></div>
+      </div>
+    </div>
+  </section>
+);
 export default Hero;

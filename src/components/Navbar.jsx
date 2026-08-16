@@ -1,61 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { navLinks } from "../data/navLinks";
 import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-
-  const handleSmoothScroll = (e, href) => {
-    e.preventDefault();
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    setOpen(false);
-  };
+  useEffect(() => { const closeMenu = () => setOpen(false); window.addEventListener("resize", closeMenu); return () => window.removeEventListener("resize", closeMenu); }, []);
+  const handleSmoothScroll = (event, href) => { event.preventDefault(); document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" }); setOpen(false); };
 
   return (
-    <nav className="fixed top-0 left-0 w-full bg-gray-900/40 backdrop-blur-xl border-b border-white/10 z-50">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-
-        <h1 className="font-bold text-xl text-white">Aldo.dev</h1>
-
-        <ul className="hidden md:flex gap-8 text-gray-200 font-medium">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="hover:text-blue-400 transition"
-                onClick={(e) => handleSmoothScroll(e, link.href)}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
-          {open ? <X size={28} /> : <Menu size={28} />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="md:hidden bg-gray-900/60 backdrop-blur-xl border-t border-white/10">
-          <ul className="flex flex-col p-4 gap-4 font-medium text-gray-200">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="block hover:text-blue-400 transition"
-                  onClick={(e) => handleSmoothScroll(e, link.href)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </nav>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6 lg:px-10" aria-label="Navegación principal">
+        <a href="#home" onClick={(e) => handleSmoothScroll(e, "#home")} className="flex items-center gap-3">
+          <span className="grid h-9 w-9 place-items-center rounded-md bg-slate-900 text-sm font-bold text-white">AS</span>
+          <span className="leading-tight"><span className="block text-sm font-bold text-slate-900">Aldo Sánchez</span><span className="block text-[11px] font-medium uppercase tracking-[0.16em] text-slate-500">Software Developer</span></span>
+        </a>
+        <ul className="hidden items-center gap-7 md:flex">{navLinks.map((link) => <li key={link.href}><a href={link.href} onClick={(e) => handleSmoothScroll(e, link.href)} className="text-sm font-medium text-slate-600 transition hover:text-slate-950">{link.label}</a></li>)}</ul>
+        <button className="rounded-md p-2 text-slate-800 md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open}>{open ? <X size={23} /> : <Menu size={23} />}</button>
+      </nav>
+      {open && <div className="border-t border-slate-200 bg-white px-6 py-4 md:hidden"><ul className="space-y-1">{navLinks.map((link) => <li key={link.href}><a href={link.href} onClick={(e) => handleSmoothScroll(e, link.href)} className="block rounded-md px-3 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100">{link.label}</a></li>)}</ul></div>}
+    </header>
   );
 }
