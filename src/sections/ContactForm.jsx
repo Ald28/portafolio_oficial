@@ -16,7 +16,7 @@ const ContactForm = () => {
   };
   return (
     <form onSubmit={sendEmail} className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
-      <div className="grid gap-6 sm:grid-cols-2"><label className="text-sm font-medium text-slate-300">Nombre<input type="text" name="name" required autoComplete="name" className={fieldClass} placeholder="Tu nombre" /></label><label className="text-sm font-medium text-slate-300">Correo<input type="email" name="email" required autoComplete="email" className={fieldClass} placeholder="tu@email.com" /></label></div>
+      <div className="grid gap-4 sm:grid-cols-2"><label className="min-w-0 text-sm font-medium text-slate-300">Nombre<input type="text" name="name" required autoComplete="name" className={fieldClass} placeholder="Tu nombre" /></label><label className="min-w-0 text-sm font-medium text-slate-300">Correo<input type="email" name="email" required autoComplete="email" className={fieldClass} placeholder="tu@email.com" /></label></div>
       <label className="mt-6 block text-sm font-medium text-slate-300">Mensaje<textarea rows="6" name="message" required className={`${fieldClass} resize-none`} placeholder="Cuéntame sobre la oportunidad o proyecto..." /></label>
       {status && <p role="status" className={`mt-5 text-sm ${status.type === "success" ? "text-emerald-400" : "text-red-400"}`}>{status.message}</p>}
       <button type="submit" disabled={loading} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-50">{loading ? "Enviando..." : "Enviar mensaje"}<Send size={16} /></button>
