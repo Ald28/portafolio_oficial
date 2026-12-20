@@ -1,14 +1,14 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
 
-const MainLayout = ({ children }) => {
+const MainLayout = ({ children, activeSection }) => {
     return (
-        <>
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-        </>
+        <div className="portfolio-shell">
+            <Navbar active={activeSection} />
+            <div className="portfolio-content">
+                <main>{children}</main>
+            </div>
+        </div>
     );
 };
 

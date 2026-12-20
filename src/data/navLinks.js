@@ -1,8 +1,8 @@
 export const navLinks = [
-    { label: "Inicio", href: "#home" },
-    { label: "Sobre mí", href: "#about" },
-    { label: "Habilidades", href: "#skills" },
-    { label: "Proyectos", href: "#projects" },
-    { label: "Experiencia", href: "#experiencia" },
-    { label: "Contacto", href: "#contact" },
-  ];
+  { label: "Sobre mí", href: "#home" },
+  { label: "Proyectos", href: "#projects" },
+  { label: "Habilidades", href: "#skills" },
+  { label: "Experiencia", href: "#experiencia" },
+  { label: "Formación", href: "#education" },
+  { label: "Contacto", href: "#contact" },
+];

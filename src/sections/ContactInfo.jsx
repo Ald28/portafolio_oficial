@@ -3,7 +3,7 @@ import ContactItem from "./ContactItem";
 
 const ContactInfo = () => (
   <div>
-    <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-400">Contacto</p>
+    <p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-400">Contacto</p>
     <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">¿Construimos algo valioso?</h2>
     <p className="mt-6 max-w-lg text-lg leading-8 text-slate-400">Estoy disponible para oportunidades como desarrollador web, backend o full stack, y para proyectos de automatización y APIs.</p>
     <div className="mt-9 space-y-5">
