@@ -86,7 +86,7 @@ export const projectsData = [
     },
     {
         id: 8,
-        category: "Freelance",
+        category: "Personales",
         title: "Gestion de citas",
         description:
             "Aplicación web y movil para administrar y hacer seguimiento de citas psicologicas.",
