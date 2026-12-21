@@ -84,5 +84,18 @@ export const projectsData = [
         demo: "https://galeria.aldosanchez.es/",
         code: "https://github.com/Ald28/GALERIA-IMAGENES",
     },
+    {
+        id: 8,
+        category: "Freelance",
+        title: "Gestion de citas",
+        description:
+            "Aplicación web y movil para administrar y hacer seguimiento de citas psicologicas.",
+        role: null,
+        impact: null,
+        tech: ["HTML", "CSS", "JavaScript", "Render", "NodeJs", "MySql", "React"],
+        demo1: "https://tesis-admin.aldosanchez.es/",
+        demo2: "https://tesis-psicologo.aldosanchez.es/",
+        code: "https://github.com/Ald28/TESIS-BACKEND/",
+    },
     
 ];
