@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { projectsData } from "../data/projects";
-import { ArrowUpRight, Github, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight, Download, Github, LayoutGrid, List } from "lucide-react";
 
 const views = [
   { id: "grid", label: "Cuadrícula", icon: <LayoutGrid size={16} aria-hidden="true" /> },
@@ -83,6 +83,7 @@ function ProjectLinks({ project }) {
     { url: project.demo, label: "Ver proyecto" },
     { url: project.demo1, label: "Demo administrador" },
     { url: project.demo2, label: "Demo psicólogo" },
+    { url: project.demo3, label: "Descargar app móvil", isDownload: true },
     { url: project.code, label: "Código", isCode: true },
   ].filter(({ url }) => url && url !== "#");
 
@@ -90,11 +91,12 @@ function ProjectLinks({ project }) {
 
   return (
     <div className="mt-5 flex flex-wrap gap-4 border-t border-slate-800 pt-5">
-      {links.map(({ url, label, isCode }) => (
+      {links.map(({ url, label, isCode, isDownload }) => (
         <a key={label} href={url} target="_blank" rel="noreferrer" className={`flex items-center gap-1.5 text-sm font-semibold ${isCode ? "text-slate-400 hover:text-white" : "text-white hover:text-emerald-400"}`}>
           {isCode && <Github size={15} aria-hidden="true" />}
+          {isDownload && <Download size={16} aria-hidden="true" />}
           {label}
-          {!isCode && <ArrowUpRight size={16} aria-hidden="true" />}
+          {!isCode && !isDownload && <ArrowUpRight size={16} aria-hidden="true" />}
         </a>
       ))}
     </div>
